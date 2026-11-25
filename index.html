@@ -226,6 +226,15 @@
             padding: 12px 0; align-items: baseline;
         }
         .news-item + .news-item { border-top: 1px solid var(--line); }
+        .news-list {
+            position: relative; max-height: 212px; overflow-y: auto;
+            overscroll-behavior: contain; scrollbar-width: thin;
+            scrollbar-color: var(--line-strong) transparent;
+            -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+                    mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+        }
+        .news-list.at-end { -webkit-mask-image: none; mask-image: none; }
+        .news-list:focus-visible { outline-offset: 6px; }
         .news-date { font-family: var(--mono); font-size: 13px; color: var(--text-3); }
         .news-text { font-size: 15px; color: var(--text-2); }
         .news-text strong { color: var(--text); font-weight: 600; }
@@ -286,12 +295,12 @@
 
         /* ═══════ PUBLICATIONS ═══════ */
         .pub {
-            display: grid; grid-template-columns: minmax(300px, 470px) minmax(0, 1fr);
-            gap: 32px; align-items: start; padding: 26px 0;
+            display: grid; grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+            gap: 26px; align-items: start; padding: 18px 0;
         }
         .pub:first-of-type { padding-top: 8px; }
         .pub + .pub { border-top: 1px solid var(--line); }
-        .pub-fig { margin: 0; max-width: 470px; }
+        .pub-fig { margin: 0; max-width: 320px; }
         .pub-body { min-width: 0; padding-top: 2px; }
         .viz-host { position: relative; }
         .viz-host svg, .viz-host img {
@@ -310,21 +319,21 @@
             font-family: var(--mono); font-weight: 500; font-size: 14.5px;
             letter-spacing: 0.06em; color: var(--accent); margin-bottom: 12px;
         }
-        .pub-head { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; margin-bottom: 9px; }
-        .pub h3 { font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 1.25; letter-spacing: -0.005em; }
+        .pub-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
+        .pub h3 { font-family: var(--serif); font-weight: 600; font-size: 18.5px; line-height: 1.28; letter-spacing: -0.005em; }
         .pub h3 a { color: var(--text); text-decoration: none; transition: color 0.2s ease; }
         .pub h3 a:hover { color: var(--accent-strong); }
         .pub-year {
-            flex: none; font-family: var(--mono); font-size: 16px; font-weight: 500;
+            flex: none; font-family: var(--mono); font-size: 14px; font-weight: 500;
             letter-spacing: 0.03em; color: var(--accent); font-variant-numeric: tabular-nums;
             position: relative; top: -1px;
         }
-        .pub-authors { font-size: 14px; color: var(--text-2); margin-bottom: 6px; }
+        .pub-authors { font-size: 13px; color: var(--text-2); margin-bottom: 5px; }
         .pub-authors .me { color: var(--text); font-weight: 600; }
         .pub-venue {
             display: flex; align-items: flex-start; gap: 10px;
-            font-family: var(--sans); font-size: 12.8px; font-weight: 500; color: var(--text);
-            line-height: 1.45; margin: 11px 2px 0;
+            font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--text);
+            line-height: 1.45; margin: 9px 2px 0;
         }
         .pub-venue::before {
             content: ''; flex: none; width: 7px; height: 7px; margin-top: calc(0.725em - 3.5px);
@@ -332,7 +341,7 @@
             box-shadow: 0 0 0 3px var(--accent-dim);
         }
         .pub-venue .stat { color: var(--viz-amber); font-weight: 600; }
-        .pub-desc { font-size: 14.5px; line-height: 1.58; color: var(--text-2); max-width: 72ch; margin-bottom: 16px; }
+        .pub-desc { font-size: 13.5px; line-height: 1.55; color: var(--text-2); max-width: 72ch; margin-bottom: 12px; }
         .pub-links { display: flex; gap: 8px; flex-wrap: wrap; }
         .tag {
             font-family: var(--mono); font-size: 11.5px; color: var(--text-2);
@@ -391,7 +400,7 @@
         .trole span { color: var(--text-3); font-weight: 400; }
         .tadvisor { font-size: 13.5px; color: var(--text-3); margin-bottom: 5px; }
         .tadvisor span { color: var(--text-2); font-weight: 500; }
-        .tdetail { font-size: 13.5px; color: var(--text-2); line-height: 1.65; max-width: 64ch; }
+        .tdetail { font-size: 13.5px; color: var(--text-2); line-height: 1.65; max-width: 90ch; }
         .tlist { list-style: disc; margin: 6px 0 0; padding-left: 20px; }
         .tlist li { margin-bottom: 3px; }
 
@@ -497,10 +506,10 @@
             .lb-next { right: 10px; }
             .titem { grid-template-columns: 1fr; gap: 8px; padding: 18px 0; }
             .tdate { padding-top: 0; }
-            .pub { grid-template-columns: 1fr; gap: 18px; padding: 28px 0; }
+            .pub { grid-template-columns: 1fr; gap: 14px; padding: 22px 0; }
             .pub:first-of-type { padding-top: 4px; }
             .pub-fig { max-width: 100%; }
-            .pub h3 { font-size: 21px; }
+            .pub h3 { font-size: 18px; }
             .foot-inner { flex-direction: column; gap: 6px; padding: 26px 20px 48px; }
         }
 
@@ -516,6 +525,7 @@
                 --viz-blue: #2563EB; --viz-coral: #E11D48;
             }
             nav, .skip, .news-cam, .lightbox { display: none; }
+            .news-list { max-height: none !important; overflow: visible; -webkit-mask-image: none; mask-image: none; }
             body::before { display: none; }
             section { break-inside: avoid-page; }
         }
@@ -621,7 +631,7 @@
     <!-- ═══════ NEWS ═══════ -->
     <section id="news">
         <h2 class="sec-label reveal">News</h2>
-        <div class="news-list">
+        <div class="news-list" tabindex="0" role="region" aria-label="News, scroll for older items">
             <div class="news-item reveal">
                 <span class="news-date">2026</span>
                 <span class="news-text live">"Left Behind, Not Forgotten: Reusing Regression Tests to Find Bugs in WebAssembly Runtimes" accepted at <strong>IEEE TSE</strong>.</span>
@@ -675,6 +685,21 @@
                 </div>
                 <p class="pub-authors"><span class="me">G. Merabishvili</span>, M. EsfandyariDoulabi, M. d'Amorim</p>
                 <p class="pub-desc">A training-free property-testing methodology that augments VLM prompts with automatically mined visual properties of correct gameplay, covering collision, gravity, and animation coherence. It contributes 32 generic and 120 game-specific properties, improving bug detection recall by up to +14.8 pp across 7 VLMs while keeping precision high.</p>
+            </div>
+        </article>
+
+        <article class="pub" data-cite="layered-instrumentation">
+            <figure class="pub-fig reveal">
+                <div class="viz-host" data-fig="layers"></div>
+                <p class="pub-venue"><span class="stat">under submission</span></p>
+            </figure>
+            <div class="pub-body reveal">
+                <div class="pub-head">
+                    <h3>Not All Layers Are Equal: Layered Instrumentation in Coverage-Guided Compiler Fuzzing</h3>
+                    <span class="pub-year">2026</span>
+                </div>
+                <p class="pub-authors">M. EsfandyariDoulabi, I. Hayet, L. Liu, <span class="me">G. Merabishvili</span>, M. d'Amorim</p>
+                <p class="pub-desc">An empirical study of removing coverage instrumentation layer by layer from Clang, GCC, rustc, and Go. Dropping it raises fuzzing throughput 1.9&ndash;2.4&times; with largely unchanged coverage, and 66 of 69 reported crashes were confirmed as bugs.</p>
             </div>
         </article>
 
@@ -755,7 +780,7 @@
                         </div>
                         <p class="trole">Research Intern <span>· Bochum, Germany</span></p>
                         <p class="tadvisor">Advisor: <span>Dr. Marcel Böhme</span></p>
-                        <p class="tdetail">Worked on automatically assessing the correctness of LLM-generated security patches in the absence of an oracle.</p>
+                        <p class="tdetail">Assessing the correctness of LLM-generated security patches without an oracle.</p>
                     </div>
                 </div>
                 <div class="titem reveal">
@@ -767,7 +792,7 @@
                         </div>
                         <p class="trole">Research Assistant <span>· Raleigh, NC</span></p>
                         <p class="tadvisor">Advisor: <span>Dr. Marcelo d'Amorim</span></p>
-                        <p class="tdetail">Game testing: developed MR-guided VLM glitch detection for gameplay videos. WebAssembly runtime analysis: transplanting regression tests across runtimes and using them as seed corpora for fuzzing.</p>
+                        <p class="tdetail">VLM-based glitch detection for games; fuzzing WebAssembly runtimes with regression tests.</p>
                     </div>
                 </div>
                 <div class="titem reveal">
@@ -779,7 +804,7 @@
                         </div>
                         <p class="trole">Research Intern <span>· Munich, Germany</span></p>
                         <p class="tadvisor">Advisor: <span>Dr. Andrea Stocco</span></p>
-                        <p class="tdetail">Conducted research on automated testing for deep learning systems. Developed latent space interpolation methods for boundary testing and improved validity of generated test pairs.</p>
+                        <p class="tdetail">Boundary testing of deep learning systems via latent space interpolation.</p>
                     </div>
                 </div>
                 <div class="titem reveal">
@@ -790,7 +815,7 @@
                             <h3>RoboMaster NYU</h3>
                         </div>
                         <p class="trole">Computer Vision Engineer <span>· New York, NY</span></p>
-                        <p class="tdetail">Worked on real-time object detection systems for tracking enemy robots. Trained and tested models on hardware provided by the mechanical team.</p>
+                        <p class="tdetail">Real-time object detection for tracking enemy robots.</p>
                     </div>
                 </div>
             </div>
@@ -806,7 +831,7 @@
                             <h3>North Carolina State University</h3>
                         </div>
                         <p class="trole">Teaching Assistant <span>· CSC 326: Software Engineering</span></p>
-                        <p class="tdetail">Leading two weekly lab sections for undergraduate software engineering students, supporting team-based development and core engineering practices.</p>
+                        <p class="tdetail">Leading two weekly lab sections for undergraduate software engineering.</p>
                         <ul class="tlist">
                             <li class="tadvisor">Spring 2026 · Instructor: <span>Dr. Wesley Klewerton Guez Assuncao</span></li>
                             <li class="tadvisor">Fall 2026 · Instructor: <span>Dr. Sarah Heckman</span></li>
@@ -822,7 +847,7 @@
                         </div>
                         <p class="trole">Research Mentor <span>· UIUC++ Program</span></p>
                         <p class="tadvisor">Advisor: <span>Dr. Marcelo d'Amorim</span></p>
-                        <p class="tdetail">Mentored three undergraduate students on PingPong, an adaptive fuzzing project that coordinates AFL++ and AFLGo using coverage-growth plateau detection.</p>
+                        <p class="tdetail">Mentored three undergraduates on PingPong, adaptive fuzzing with AFL++ and AFLGo.</p>
                     </div>
                 </div>
             </div>
@@ -955,6 +980,26 @@
         syncMeta();
     });
     syncMeta();
+
+    /* ═══════ News: show the latest 4, scroll for the rest ═══════ */
+    (function () {
+        var list = document.querySelector('.news-list');
+        if (!list) return;
+        var VISIBLE = 4;
+        function size() {
+            var items = list.children;
+            if (items.length <= VISIBLE) { list.style.maxHeight = 'none'; list.classList.add('at-end'); return; }
+            list.style.maxHeight = items[VISIBLE].offsetTop + 'px';
+            edge();
+        }
+        function edge() {
+            list.classList.toggle('at-end', list.scrollTop + list.clientHeight >= list.scrollHeight - 2);
+        }
+        list.addEventListener('scroll', edge, { passive: true });
+        window.addEventListener('resize', size);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+        size();
+    })();
 
     /* ═══════ Scroll reveal ═══════ */
     var prm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1629,6 +1674,165 @@
             }
         }
         register(host, update, 4.5);
+    })();
+
+    /* ═══════ Figure E — Layered instrumentation in compiler fuzzing ═══════ */
+    (function () {
+        var host = document.querySelector('[data-fig="layers"]');
+        if (!host) return;
+        var W = 1120, H = 560;
+        var svg = E('svg', {
+            viewBox: '0 0 ' + W + ' ' + H, role: 'img',
+            'aria-label': 'Animated diagram: coverage instrumentation is removed from the six Clang layers one at a time, from configuration C1 (all layers) to C7 (none). Test cases flow faster, throughput rises to 2.3 times, and crashes keep appearing in the type checker and IR generation. 66 of 69 reported crashes were confirmed.'
+        }, host);
+
+        /* Clang + MetaMut, Table II: test cases (M), instrumented blocks (M), unique crashes */
+        var TC = [1.08, 1.25, 1.49, 1.58, 1.80, 1.88, 2.51];
+        var IB = [4.16, 4.10, 3.15, 3.02, 1.41, 1.09, 0.00];
+        var CR = [35, 32, 31, 32, 32, 36, 73];
+        function at(arr, c) {
+            var i = Math.min(5, Math.floor(c)), f = c - i;
+            return arr[i] + (arr[i + 1] - arr[i]) * f;
+        }
+
+        /* ---- compiler layer stack ---- */
+        var sx = 150, sw = 380, sh = 44, sg = 10, sy0 = 134;
+        var names = ['lexer', 'parser', 'type checker', 'IR generation', 'optimizer', 'code generation'];
+        T(sx, 102, 'vz-label', 'start', 'CLANG LAYERS', svg);
+        T(370, 102, 'vz-small', 'middle', 'test cases', svg);
+        T(sx + sw, 102, 'vz-label', 'end', 'COV', svg);
+
+        var layers = names.map(function (nm, i) {
+            var y = sy0 + i * (sh + sg);
+            var box = E('rect', { x: sx, y: y, width: sw, height: sh, rx: 10, fill: 'var(--bg-elev2)', 'stroke-width': 1.2 }, svg);
+            var lbl = T(sx + 18, y + sh / 2 + 5.5, 'vz-name', 'start', nm, svg);
+            var probes = [0, 1, 2].map(function (j) {
+                return E('rect', { x: sx + sw - 54 + j * 14, y: y + sh / 2 - 4, width: 8, height: 8, rx: 2 }, svg);
+            });
+            return { y: y, box: box, lbl: lbl, probes: probes, on: null };
+        });
+        function setLayer(L, on, hot) {
+            if (L.on !== on) {
+                L.on = on;
+                L.box.setAttribute('stroke', on ? 'var(--accent)' : 'var(--line-strong)');
+                L.box.setAttribute('stroke-opacity', on ? '0.6' : '1');
+                L.box.setAttribute('stroke-dasharray', on ? 'none' : '4 5');
+                L.lbl.setAttribute('fill', on ? 'var(--text-2)' : 'var(--text-3)');
+                L.probes.forEach(function (p) { p.setAttribute('fill', on ? 'var(--accent)' : 'var(--line)'); });
+            }
+            var op = on ? (hot ? '1' : '0.5') : '1';
+            L.probes.forEach(function (p) { p.setAttribute('opacity', op); });
+        }
+
+        /* crash sites: type checker and IR generation hold most crashes */
+        var crashSites = [
+            { x: 396, y: layers[2].y + sh / 2, off: 0 },
+            { x: 336, y: layers[3].y + sh / 2, off: 0.9 }
+        ].map(function (s) {
+            s.ring = E('circle', { cx: s.x, cy: s.y, r: 6, fill: 'none', stroke: 'var(--viz-red)', 'stroke-width': 2, opacity: 0 }, svg);
+            s.core = E('circle', { cx: s.x, cy: s.y, r: 5, 'class': 'do' }, svg);
+            return s;
+        });
+        var bx = sx + sw + 14, by1 = layers[2].y + 4, by2 = layers[3].y + sh - 4;
+        E('path', { d: 'M ' + bx + ' ' + by1 + ' h 8 V ' + by2 + ' h -8', fill: 'none', stroke: 'var(--viz-red)', 'stroke-width': 1.4, opacity: 0.6 }, svg);
+        T(bx + 18, (by1 + by2) / 2 - 4, 'vz-small lbl-o', 'start', 'most', svg);
+        T(bx + 18, (by1 + by2) / 2 + 14, 'vz-small lbl-o', 'start', 'crashes', svg);
+
+        /* falling test cases */
+        var yTop = 112, yBot = 484;
+        var gFlow = E('g', {}, svg);
+        var lane = [312, 384, 336, 432, 360, 408];
+        var tdots = lane.map(function (x, i) {
+            return { x: x, off: i / lane.length, el: E('circle', { cx: x, r: 4, 'class': 'ds' }, gFlow) };
+        });
+
+        /* legend */
+        var ly = 520;
+        E('rect', { x: sx, y: ly - 9, width: 8, height: 8, rx: 2, fill: 'var(--accent)' }, svg);
+        T(sx + 16, ly, 'vz-small', 'start', 'instrumented', svg);
+        E('rect', { x: sx + 160, y: ly - 9, width: 8, height: 8, rx: 2, fill: 'var(--line-strong)' }, svg);
+        T(sx + 176, ly, 'vz-small', 'start', 'not instrumented', svg);
+
+        /* divider + readout */
+        E('line', { x1: 700, y1: 48, x2: 700, y2: H - 48, 'class': 'vz-line' }, svg);
+        var RX = 748, RXE = 1062;
+        T(RX, 78, 'vz-label', 'start', 'THROUGHPUT · CLANG / METAMUT', svg);
+        var tRatio = T(RX, 122, 'vz-big', 'start', '1.00×', svg);
+        E('rect', { x: RX, y: 142, width: RXE - RX, height: 5, rx: 2.5, 'class': 'vz-track' }, svg);
+        var barTP = E('rect', { x: RX, y: 142, width: 0, height: 5, rx: 2.5, 'class': 'vz-accent' }, svg);
+
+        T(RX, 204, 'vz-label', 'start', 'CONFIGURATION', svg);
+        var tCfg = T(RXE, 204, 'vz-num', 'end', 'C1', svg);
+        tCfg.setAttribute('fill', 'var(--accent)');
+        var rrows = [
+            { name: 'Test cases · 48 h', sw: 'ds', y: 240 },
+            { name: 'Instrumented blocks', sw: 'vz-accent', y: 276 },
+            { name: 'Unique crashes', sw: 'co', y: 312 }
+        ];
+        var rvals = rrows.map(function (r) {
+            E('rect', { x: RX, y: r.y - 10, width: 10, height: 10, rx: 3, 'class': r.sw }, svg);
+            T(RX + 20, r.y, 'vz-name', 'start', r.name, svg);
+            var el = T(RXE, r.y, 'vz-num', 'end', '', svg);
+            el.setAttribute('fill', 'var(--text)');
+            return el;
+        });
+
+        E('line', { x1: RX, y1: 352, x2: RXE, y2: 352, 'class': 'vz-line' }, svg);
+        T(RX, 392, 'vz-label', 'start', 'REPORTED · GCC + LLVM', svg);
+        T(RX, 428, 'vz-mid', 'start', '66 / 69 confirmed', svg);
+        T(RX, 456, 'vz-small', 'start', '48 LLVM · 21 GCC · 13 fixed', svg);
+        T(RX, 500, 'vz-label', 'start', 'COMPILERS', svg);
+        T(RX, 528, 'vz-small', 'start', 'Clang · GCC · rustc · Go', svg);
+
+        /* timeline: C1 → C7 one layer at a time, hold, rewind */
+        function cfgAt(ph) {
+            if (ph < 1.5) return 0;
+            if (ph < 9.9) {
+                var s = ph - 1.5, k = Math.floor(s / 1.4);
+                return k + easeIO((s - k * 1.4) / 0.7);
+            }
+            if (ph < 13) return 6;
+            if (ph < 14.2) return 6 * (1 - easeIO((ph - 13) / 1.2));
+            return 0;
+        }
+
+        var acc = 0, lastT = null;
+        function update(t) {
+            var c = cfgAt(t % 15);
+            var tc = at(TC, c);
+
+            /* dots advance at a speed proportional to throughput */
+            var dt = lastT === null ? 0 : clamp(t - lastT, 0, 0.1);
+            lastT = t;
+            acc += dt * 0.16 * (tc / TC[0]);
+            var hot = [false, false, false, false, false, false];
+            for (var i = 0; i < tdots.length; i++) {
+                var d = tdots[i], f = (acc + d.off) % 1, y = yTop + f * (yBot - yTop);
+                d.el.setAttribute('cy', y.toFixed(1));
+                d.el.setAttribute('opacity', (f < 0.05 || f > 0.95 ? 0 : 0.9).toFixed(2));
+                for (var j = 0; j < layers.length; j++) {
+                    if (y > layers[j].y && y < layers[j].y + sh) hot[j] = true;
+                }
+            }
+            for (var k = 0; k < layers.length; k++) setLayer(layers[k], c < k + 0.5, hot[k]);
+
+            /* crash pulses */
+            for (var m = 0; m < crashSites.length; m++) {
+                var s = crashSites[m], rp = ((t + s.off) % 1.8) / 1.8;
+                s.ring.setAttribute('r', (6 + rp * 22).toFixed(1));
+                s.ring.setAttribute('opacity', (0.6 * (1 - rp)).toFixed(2));
+            }
+
+            /* readout */
+            var ratio = tc / TC[0];
+            tRatio.textContent = ratio.toFixed(2) + '×';
+            barTP.setAttribute('width', (clamp(tc / TC[6], 0, 1) * (RXE - RX)).toFixed(1));
+            tCfg.textContent = 'C' + (Math.round(c) + 1);
+            rvals[0].textContent = tc.toFixed(2) + 'M';
+            rvals[1].textContent = at(IB, c).toFixed(2) + 'M';
+            rvals[2].textContent = Math.round(at(CR, c));
+        }
+        register(host, update, 5.6);
     })();
 })();
 </script>
