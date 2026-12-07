@@ -346,16 +346,14 @@
         .tag:hover { color: var(--accent-strong); border-color: var(--accent); background: var(--accent-dim); }
         .tag:hover::after { color: var(--accent); }
         .cite {
-            display: inline-flex; align-items: center; gap: 7px;
-            font-family: var(--mono); font-size: 11.5px; color: var(--accent-strong);
-            text-decoration: none; padding: 5px 12px;
-            border: 1px solid var(--accent); border-radius: 7px; background: var(--accent-dim);
-            transition: background 0.2s ease, border-color 0.2s ease;
+            align-self: center; margin-left: 4px;
+            font-family: var(--mono); font-size: 11.5px; color: var(--text-3);
+            text-decoration: none; text-underline-offset: 3px;
+            transition: color 0.2s ease;
         }
         .cite[hidden] { display: none; }
-        .cite svg { width: 12px; height: 12px; flex: none; }
-        .cite .cite-n { font-weight: 500; }
-        a.cite[href]:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); border-color: var(--accent-strong); }
+        .cite .cite-n { font-variant-numeric: tabular-nums; }
+        a.cite[href]:hover { color: var(--text-2); text-decoration: underline; }
         .status {
             display: inline-flex; align-items: center; gap: 7px;
             font-family: var(--mono); font-size: 11.5px; color: var(--viz-amber);
@@ -708,12 +706,17 @@
             </figure>
             <div class="pub-body reveal">
                 <div class="pub-head">
-                    <h3>Left Behind, Not Forgotten: Reusing Regression Tests to Find Bugs in WebAssembly Runtimes</h3>
+                    <h3><a href="https://ieeexplore.ieee.org/abstract/document/11753897" target="_blank" rel="noopener noreferrer">Left Behind, Not Forgotten: Reusing Regression Tests to Find Bugs in WebAssembly Runtimes</a></h3>
                     <span class="pub-year">2026</span>
                 </div>
                 <p class="pub-venue">IEEE Transactions on Software Engineering (TSE)</p>
                 <p class="pub-authors">I. Hayet, M. EsfandyariDoulabi, <span class="me">G. Merabishvili</span>, M. d'Amorim</p>
                 <p class="pub-desc">A large-scale study showing that regression tests, transplanted across runtimes and reused as fuzzing seeds, uncover more WebAssembly runtime bugs than fuzzing with established corpora. Introduces RTBENCH, a corpus of 584 real-world regression tests, and reports 34 previously unknown bugs.</p>
+                <div class="pub-links">
+                    <a class="tag" href="https://ieeexplore.ieee.org/abstract/document/11753897" target="_blank" rel="noopener noreferrer">paper</a>
+                    <a class="tag" href="https://github.com/ncsu-swat/fuzzing-wasm-study" target="_blank" rel="noopener noreferrer">code</a>
+                    <a class="cite" target="_blank" rel="noopener noreferrer" hidden>cited by <span class="cite-n"></span></a>
+                </div>
             </div>
         </article>
 
@@ -732,9 +735,9 @@
                 <p class="pub-authors"><span class="me">G. Merabishvili</span>, O. Weißl, A. Stocco</p>
                 <p class="pub-desc">Explores latent-space regularization in style-based GANs to generate more realistic, diverse, and fault-revealing test inputs for deep learning image classifiers.</p>
                 <div class="pub-links">
-                    <a class="cite" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="8" width="4" height="12" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/></svg>Cited by <span class="cite-n"></span></a>
                     <a class="tag" href="https://dl.acm.org/doi/10.1145/3786154.3788585" target="_blank" rel="noopener noreferrer">paper</a>
                     <a class="tag" href="https://github.com/ast-fortiss-tum/frontier-generation-latent-space-interpolation" target="_blank" rel="noopener noreferrer">code</a>
+                    <a class="cite" target="_blank" rel="noopener noreferrer" hidden>cited by <span class="cite-n"></span></a>
                 </div>
             </div>
         </article>
@@ -754,9 +757,9 @@
                 <p class="pub-authors">O. Weißl, A. Abdellatif, X. Chen, <span class="me">G. Merabishvili</span>, V. Riccio, S. Kacianka, A. Stocco</p>
                 <p class="pub-desc">Introduces Mimicry, a targeted boundary testing technique using disentangled StyleGAN latent spaces to find inputs near decision boundaries across 5 image classification datasets.</p>
                 <div class="pub-links">
-                    <a class="cite" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="8" width="4" height="12" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/></svg>Cited by <span class="cite-n"></span></a>
                     <a class="tag" href="https://doi.org/10.1145/3771557" target="_blank" rel="noopener noreferrer">paper</a>
                     <a class="tag" href="https://github.com/ast-fortiss-tum/SMOO" target="_blank" rel="noopener noreferrer">code</a>
+                    <a class="cite" target="_blank" rel="noopener noreferrer" hidden>cited by <span class="cite-n"></span></a>
                 </div>
             </div>
         </article>
