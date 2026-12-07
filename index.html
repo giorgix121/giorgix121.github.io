@@ -170,11 +170,11 @@
 
         /* ═══════ LAYOUT ═══════ */
         main { max-width: var(--max); margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
-        section { border-top: 1px solid var(--line); padding: 56px 0 64px; scroll-margin-top: 76px; }
+        section { border-top: 1px solid var(--line); padding: 48px 0 52px; scroll-margin-top: 76px; }
         .sec-label {
             font-family: var(--mono); font-size: 13.5px; font-weight: 500;
             letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
-            display: flex; align-items: baseline; gap: 12px; margin-bottom: 36px;
+            display: flex; align-items: baseline; gap: 12px; margin-bottom: 28px;
         }
 
         /* ═══════ HERO ═══════ */
@@ -324,23 +324,16 @@
         .pub h3 a { color: var(--text); text-decoration: none; transition: color 0.2s ease; }
         .pub h3 a:hover { color: var(--accent-strong); }
         .pub-year {
-            flex: none; font-family: var(--mono); font-size: 14px; font-weight: 500;
-            letter-spacing: 0.03em; color: var(--accent); font-variant-numeric: tabular-nums;
-            position: relative; top: -1px;
+            flex: none; font-family: var(--mono); font-size: 13px;
+            color: var(--text-3); font-variant-numeric: tabular-nums;
         }
+        .pub-venue {
+            font-size: 13.5px; font-weight: 600; color: var(--accent);
+            line-height: 1.45; margin-bottom: 6px;
+        }
+        .pub-venue .stat { color: var(--viz-amber); }
         .pub-authors { font-size: 13px; color: var(--text-2); margin-bottom: 5px; }
         .pub-authors .me { color: var(--text); font-weight: 600; }
-        .pub-venue {
-            display: flex; align-items: flex-start; gap: 10px;
-            font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--text);
-            line-height: 1.45; margin: 9px 2px 0;
-        }
-        .pub-venue::before {
-            content: ''; flex: none; width: 7px; height: 7px; margin-top: calc(0.725em - 3.5px);
-            border-radius: 999px; background: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-dim);
-        }
-        .pub-venue .stat { color: var(--viz-amber); font-weight: 600; }
         .pub-desc { font-size: 13.5px; line-height: 1.55; color: var(--text-2); max-width: 72ch; margin-bottom: 12px; }
         .pub-links { display: flex; gap: 8px; flex-wrap: wrap; }
         .tag {
@@ -374,35 +367,28 @@
 
         /* ═══════ TIMELINE (experience / education) ═══════ */
         .titem {
-            display: grid; grid-template-columns: 118px 1fr; gap: 28px;
-            padding: 20px 0;
+            display: grid; grid-template-columns: 118px 40px minmax(0, 1fr);
+            column-gap: 18px; align-items: start; padding: 16px 0;
         }
-        .timeline-block + .timeline-block { margin-top: 42px; }
+        .timeline-block + .timeline-block { margin-top: 32px; }
         .timeline-label {
-            display: flex; align-items: center; gap: 14px;
-            font-family: var(--mono); font-size: 12.5px; font-weight: 500;
-            letter-spacing: 0.13em; text-transform: uppercase; color: var(--accent);
-            margin-bottom: 12px;
-        }
-        .timeline-label::after {
-            content: ''; height: 1px; flex: 1;
-            background: linear-gradient(90deg, var(--line-strong), transparent);
+            font-family: var(--mono); font-size: 12px; font-weight: 500;
+            letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3);
+            margin-bottom: 4px;
         }
         .titem + .titem { border-top: 1px solid var(--line); }
-        .tdate { font-family: var(--mono); font-size: 13px; color: var(--text-3); padding-top: 5px; white-space: nowrap; }
-        .torg { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
-        .torg .logo {
-            width: 48px; height: 48px; flex: none; border-radius: 10px; overflow: hidden;
-        }
-        .torg .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .torg h3 { font-family: var(--serif); font-weight: 600; font-size: 18.5px; line-height: 1.3; }
-        .trole { font-size: 13.5px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+        .tdate { font-family: var(--mono); font-size: 13px; color: var(--text-3); padding-top: 2px; white-space: nowrap; }
+        .titem .logo { width: 40px; height: 40px; border-radius: 9px; overflow: hidden; margin-top: 2px; }
+        .titem .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .titem h3 { font-family: var(--serif); font-weight: 600; font-size: 17.5px; line-height: 1.3; margin-bottom: 2px; }
+        .trole { font-size: 13.5px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
         .trole span { color: var(--text-3); font-weight: 400; }
-        .tadvisor { font-size: 13.5px; color: var(--text-3); margin-bottom: 5px; }
+        .trole .adv { color: var(--text-2); font-weight: 500; }
+        .tadvisor { font-size: 13.5px; color: var(--text-3); }
         .tadvisor span { color: var(--text-2); font-weight: 500; }
-        .tdetail { font-size: 13.5px; color: var(--text-2); line-height: 1.65; max-width: 90ch; }
-        .tlist { list-style: disc; margin: 6px 0 0; padding-left: 20px; }
-        .tlist li { margin-bottom: 3px; }
+        .tdetail { font-size: 13.5px; color: var(--text-2); line-height: 1.6; max-width: 90ch; }
+        .tlist { list-style: disc; margin: 4px 0 0; padding-left: 20px; }
+        .tlist li { margin-bottom: 2px; }
 
         /* ═══════ AWARDS ═══════ */
         .award {
@@ -417,6 +403,7 @@
             letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3);
             margin-bottom: 4px;
         }
+        .awards-list + .sub-label { margin-top: 28px; }
 
         /* ═══════ FOOTER ═══════ */
         footer {
@@ -504,8 +491,9 @@
             .lightbox { padding: 56px 16px 16px; }
             .lb-prev { left: 10px; }
             .lb-next { right: 10px; }
-            .titem { grid-template-columns: 1fr; gap: 8px; padding: 18px 0; }
-            .tdate { padding-top: 0; }
+            .titem { grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; row-gap: 6px; padding: 16px 0; }
+            .tdate { grid-column: 1 / -1; padding-top: 0; }
+            .titem .logo { width: 36px; height: 36px; }
             .pub { grid-template-columns: 1fr; gap: 14px; padding: 22px 0; }
             .pub:first-of-type { padding-top: 4px; }
             .pub-fig { max-width: 100%; }
@@ -565,6 +553,7 @@
                 <a href="#experience">Experience</a>
                 <a href="#education">Education</a>
                 <a href="#awards">Awards</a>
+                <a href="#service">Service</a>
             </div>
             <button class="theme-btn" id="theme-toggle" aria-label="Toggle color theme">
                 <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
@@ -634,7 +623,11 @@
         <div class="news-list" tabindex="0" role="region" aria-label="News, scroll for older items">
             <div class="news-item reveal">
                 <span class="news-date">2026</span>
-                <span class="news-text live">Joined the Program Committee of the <strong>ICSE 2027 Artifact Evaluation Track</strong>.</span>
+                <span class="news-text live">Joined as a reviewer for <strong>IEEE Transactions on Software Engineering (TSE)</strong>.</span>
+            </div>
+            <div class="news-item reveal">
+                <span class="news-date">2026</span>
+                <span class="news-text">Joined the Program Committee of the <strong>ICSE 2027 Artifact Evaluation Track</strong>.</span>
             </div>
             <div class="news-item reveal">
                 <span class="news-date">2026</span>
@@ -680,13 +673,13 @@
                 <div class="viz-host" data-fig="glitchguard">
                     <noscript><img src="Images/glitchguard.gif" alt="A gameplay clip is scanned by a VLM against a checklist of physics-grounded visual properties; a violated gravity property flags a bug" loading="lazy"></noscript>
                 </div>
-                <p class="pub-venue"><span class="stat">under submission</span></p>
             </figure>
             <div class="pub-body reveal">
                 <div class="pub-head">
                     <h3>GlitchGuard: Physics-Grounded Visual Property Testing for Video Games</h3>
                     <span class="pub-year">2026</span>
                 </div>
+                <p class="pub-venue"><span class="stat">under submission</span></p>
                 <p class="pub-authors"><span class="me">G. Merabishvili</span>, M. EsfandyariDoulabi, M. d'Amorim</p>
                 <p class="pub-desc">A training-free property-testing methodology that augments VLM prompts with automatically mined visual properties of correct gameplay, covering collision, gravity, and animation coherence. It contributes 32 generic and 120 game-specific properties, improving bug detection recall by up to +14.8 pp across 7 VLMs while keeping precision high.</p>
             </div>
@@ -695,13 +688,13 @@
         <article class="pub" data-cite="layered-instrumentation">
             <figure class="pub-fig reveal">
                 <div class="viz-host" data-fig="layers"></div>
-                <p class="pub-venue"><span class="stat">under submission</span></p>
             </figure>
             <div class="pub-body reveal">
                 <div class="pub-head">
                     <h3>Not All Layers Are Equal: Layered Instrumentation in Coverage-Guided Compiler Fuzzing</h3>
                     <span class="pub-year">2026</span>
                 </div>
+                <p class="pub-venue"><span class="stat">under submission</span></p>
                 <p class="pub-authors">M. EsfandyariDoulabi, I. Hayet, L. Liu, <span class="me">G. Merabishvili</span>, M. d'Amorim</p>
                 <p class="pub-desc">An empirical study of removing coverage instrumentation layer by layer from Clang, GCC, rustc, and Go. Dropping it raises fuzzing throughput 1.9&ndash;2.4&times; with largely unchanged coverage, and 66 of 69 reported crashes were confirmed as bugs.</p>
             </div>
@@ -712,13 +705,13 @@
                 <div class="viz-host" data-fig="wasm">
                     <noscript><img src="Images/wasm_bugs.gif" alt="Regression tests from RTBENCH reveal bugs in WebAssembly runtimes via transplantation and fuzzing" loading="lazy"></noscript>
                 </div>
-                <p class="pub-venue">IEEE Transactions on Software Engineering (TSE)</p>
             </figure>
             <div class="pub-body reveal">
                 <div class="pub-head">
                     <h3>Left Behind, Not Forgotten: Reusing Regression Tests to Find Bugs in WebAssembly Runtimes</h3>
                     <span class="pub-year">2026</span>
                 </div>
+                <p class="pub-venue">IEEE Transactions on Software Engineering (TSE)</p>
                 <p class="pub-authors">I. Hayet, M. EsfandyariDoulabi, <span class="me">G. Merabishvili</span>, M. d'Amorim</p>
                 <p class="pub-desc">A large-scale study showing that regression tests, transplanted across runtimes and reused as fuzzing seeds, uncover more WebAssembly runtime bugs than fuzzing with established corpora. Introduces RTBENCH, a corpus of 584 real-world regression tests, and reports 34 previously unknown bugs.</p>
             </div>
@@ -729,13 +722,13 @@
                 <div class="viz-host" data-fig="latent">
                     <noscript><img src="Images/latent_reg.gif" alt="Latent regularization: samples pull toward the mean as truncation psi decreases" loading="lazy"></noscript>
                 </div>
-                <p class="pub-venue">DeepTest '26, IEEE/ACM Int'l Workshop on Deep Learning for Testing at ICSE 2026</p>
             </figure>
             <div class="pub-body reveal">
                 <div class="pub-head">
                     <h3><a href="https://dl.acm.org/doi/10.1145/3786154.3788585" target="_blank" rel="noopener noreferrer">Latent Regularization in Generative Test Input Generation</a></h3>
                     <span class="pub-year">2026</span>
                 </div>
+                <p class="pub-venue">DeepTest '26, IEEE/ACM Int'l Workshop on Deep Learning for Testing at ICSE 2026</p>
                 <p class="pub-authors"><span class="me">G. Merabishvili</span>, O. Weißl, A. Stocco</p>
                 <p class="pub-desc">Explores latent-space regularization in style-based GANs to generate more realistic, diverse, and fault-revealing test inputs for deep learning image classifiers.</p>
                 <div class="pub-links">
@@ -751,13 +744,13 @@
                 <div class="viz-host" data-fig="mimicry">
                     <noscript><img src="Images/mimicry.gif" alt="Mimicry: a test input interpolates from the source class across the decision boundary toward the target class" loading="lazy"></noscript>
                 </div>
-                <p class="pub-venue">ACM Transactions on Software Engineering and Methodology (TOSEM) · ASE 2026 Journal-First</p>
             </figure>
             <div class="pub-body reveal">
                 <div class="pub-head">
                     <h3><a href="https://doi.org/10.1145/3771557" target="_blank" rel="noopener noreferrer">Targeted Deep Learning System Boundary Testing</a></h3>
                     <span class="pub-year">2025</span>
                 </div>
+                <p class="pub-venue">ACM Transactions on Software Engineering and Methodology (TOSEM) · ASE 2026 Journal-First</p>
                 <p class="pub-authors">O. Weißl, A. Abdellatif, X. Chen, <span class="me">G. Merabishvili</span>, V. Riccio, S. Kacianka, A. Stocco</p>
                 <p class="pub-desc">Introduces Mimicry, a targeted boundary testing technique using disentangled StyleGAN latent spaces to find inputs near decision boundaries across 5 image classification datasets.</p>
                 <div class="pub-links">
@@ -777,48 +770,37 @@
             <div class="timeline">
                 <div class="titem reveal">
                     <span class="tdate">2026 · Summer</span>
+                    <span class="logo"><img src="Images/logos/MPI.jpg" alt="" loading="lazy"></span>
                     <div>
-                        <div class="torg">
-                            <span class="logo"><img src="Images/logos/MPI.jpg" alt="" loading="lazy"></span>
-                            <h3>Max Planck Institute for Security and Privacy</h3>
-                        </div>
-                        <p class="trole">Research Intern <span>· Bochum, Germany</span></p>
-                        <p class="tadvisor">Advisor: <span>Dr. Marcel Böhme</span></p>
+                        <h3>Max Planck Institute for Security and Privacy</h3>
+                        <p class="trole">Research Intern <span>· Advisor: <span class="adv">Dr. Marcel Böhme</span></span></p>
                         <p class="tdetail">Assessing the correctness of LLM-generated security patches without an oracle.</p>
                     </div>
                 </div>
                 <div class="titem reveal">
                     <span class="tdate">2025 – Present</span>
+                    <span class="logo"><img src="Images/logos/NCSU.jpeg" alt="" loading="lazy"></span>
                     <div>
-                        <div class="torg">
-                            <span class="logo"><img src="Images/logos/NCSU.jpeg" alt="" loading="lazy"></span>
-                            <h3>North Carolina State University</h3>
-                        </div>
-                        <p class="trole">Research Assistant <span>· Raleigh, NC</span></p>
-                        <p class="tadvisor">Advisor: <span>Dr. Marcelo d'Amorim</span></p>
+                        <h3>North Carolina State University</h3>
+                        <p class="trole">Research Assistant <span>· Advisor: <span class="adv">Dr. Marcelo d'Amorim</span></span></p>
                         <p class="tdetail">VLM-based glitch detection for games; fuzzing WebAssembly runtimes with regression tests.</p>
                     </div>
                 </div>
                 <div class="titem reveal">
                     <span class="tdate">2024 · Summer</span>
+                    <span class="logo"><img src="Images/logos/TUM.jpeg" alt="" loading="lazy"></span>
                     <div>
-                        <div class="torg">
-                            <span class="logo"><img src="Images/logos/TUM.jpeg" alt="" loading="lazy"></span>
-                            <h3>Technical University of Munich</h3>
-                        </div>
-                        <p class="trole">Research Intern <span>· Munich, Germany</span></p>
-                        <p class="tadvisor">Advisor: <span>Dr. Andrea Stocco</span></p>
+                        <h3>Technical University of Munich</h3>
+                        <p class="trole">Research Intern <span>· Advisor: <span class="adv">Dr. Andrea Stocco</span></span></p>
                         <p class="tdetail">Boundary testing of deep learning systems via latent space interpolation.</p>
                     </div>
                 </div>
                 <div class="titem reveal">
                     <span class="tdate">2024 – 2025</span>
+                    <span class="logo"><img src="Images/logos/NYU.jpeg" alt="" loading="lazy"></span>
                     <div>
-                        <div class="torg">
-                            <span class="logo"><img src="Images/logos/NYU.jpeg" alt="" loading="lazy"></span>
-                            <h3>RoboMaster NYU</h3>
-                        </div>
-                        <p class="trole">Computer Vision Engineer <span>· New York, NY</span></p>
+                        <h3>RoboMaster NYU</h3>
+                        <p class="trole">Computer Vision Engineer</p>
                         <p class="tdetail">Real-time object detection for tracking enemy robots.</p>
                     </div>
                 </div>
@@ -829,11 +811,9 @@
             <div class="timeline">
                 <div class="titem reveal">
                     <span class="tdate">2026 – Present</span>
+                    <span class="logo"><img src="Images/logos/NCSU.jpeg" alt="" loading="lazy"></span>
                     <div>
-                        <div class="torg">
-                            <span class="logo"><img src="Images/logos/NCSU.jpeg" alt="" loading="lazy"></span>
-                            <h3>North Carolina State University</h3>
-                        </div>
+                        <h3>North Carolina State University</h3>
                         <p class="trole">Teaching Assistant <span>· CSC 326: Software Engineering</span></p>
                         <p class="tdetail">Leading two weekly lab sections for undergraduate software engineering.</p>
                         <ul class="tlist">
@@ -844,13 +824,10 @@
                 </div>
                 <div class="titem reveal">
                     <span class="tdate">2025 · Summer</span>
+                    <span class="logo"><img src="Images/logos/UIUC.svg" alt="" loading="lazy"></span>
                     <div>
-                        <div class="torg">
-                            <span class="logo"><img src="Images/logos/UIUC.svg" alt="" loading="lazy"></span>
-                            <h3>University of Illinois Urbana-Champaign</h3>
-                        </div>
-                        <p class="trole">Research Mentor <span>· UIUC++ Program</span></p>
-                        <p class="tadvisor">Advisor: <span>Dr. Marcelo d'Amorim</span></p>
+                        <h3>University of Illinois Urbana-Champaign</h3>
+                        <p class="trole">Research Mentor <span>· UIUC++ Program · Advisor: <span class="adv">Dr. Marcelo d'Amorim</span></span></p>
                         <p class="tdetail">Mentored three undergraduates on PingPong, adaptive fuzzing with AFL++ and AFLGo.</p>
                     </div>
                 </div>
@@ -864,22 +841,18 @@
         <div class="timeline">
             <div class="titem reveal">
                 <span class="tdate">2023 – 2025</span>
+                <span class="logo"><img src="Images/logos/NYU.jpeg" alt="" loading="lazy"></span>
                 <div>
-                    <div class="torg">
-                        <span class="logo"><img src="Images/logos/NYU.jpeg" alt="" loading="lazy"></span>
-                        <h3>New York University</h3>
-                    </div>
+                    <h3>New York University</h3>
                     <p class="trole">MS in Computer Engineering <span>· GPA 3.80</span></p>
                     <p class="tdetail">Coursework: Machine Learning, Deep Learning, ML for Cybersecurity, Probability and Stochastic Processes.</p>
                 </div>
             </div>
             <div class="titem reveal">
                 <span class="tdate">2019 – 2023</span>
+                <span class="logo"><img src="Images/logos/SFC.png" alt="" loading="lazy"></span>
                 <div>
-                    <div class="torg">
-                        <span class="logo"><img src="Images/logos/SFC.png" alt="" loading="lazy"></span>
-                        <h3>St. Francis College</h3>
-                    </div>
+                    <h3>St. Francis College</h3>
                     <p class="trole">BS in Information Technology <span>· GPA 3.95 · Summa Cum Laude</span></p>
                     <p class="tdetail">Honors Thesis: "Robotics and Environmental Issues", NE Regional Honors Conference 2023.</p>
                 </div>
@@ -893,27 +866,46 @@
         <div class="awards-list">
             <div class="award reveal">
                 <span class="award-name">DAAD Research Scholarship</span>
-                <span class="award-meta">Munich, Germany · 2024</span>
+                <span class="award-meta">2024</span>
             </div>
             <div class="award reveal">
                 <span class="award-name">Merit Award, New York University</span>
-                <span class="award-meta">New York, USA · 2023–2025</span>
+                <span class="award-meta">2023–2025</span>
             </div>
             <div class="award reveal">
                 <span class="award-name">Summa Cum Laude, St. Francis College</span>
-                <span class="award-meta">New York, USA · 2023</span>
+                <span class="award-meta">2023</span>
             </div>
             <div class="award reveal">
                 <span class="award-name">Sigma Beta Delta International Honor Society</span>
-                <span class="award-meta">New York, USA · 2023</span>
+                <span class="award-meta">2023</span>
             </div>
             <div class="award reveal">
                 <span class="award-name">Travel Grant, NE Regional Honors Conference</span>
-                <span class="award-meta">New York, USA · 2023</span>
+                <span class="award-meta">2023</span>
             </div>
             <div class="award reveal">
                 <span class="award-name">Merit &amp; Institutional Scholarship, St. Francis College</span>
-                <span class="award-meta">New York, USA · 2019–2023</span>
+                <span class="award-meta">2019–2023</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════ SERVICE ═══════ -->
+    <section id="service">
+        <h2 class="sec-label reveal">Service</h2>
+        <p class="sub-label reveal">Program Committee</p>
+        <div class="awards-list">
+            <div class="award reveal">
+                <span class="award-name">ICSE 2027 Artifact Evaluation Track</span>
+                <span class="award-meta">2027</span>
+            </div>
+        </div>
+        <p class="sub-label reveal">Journal Reviewer</p>
+        <div class="awards-list">
+            <div class="award reveal">
+                <span class="award-name">IEEE Transactions on Software Engineering (TSE)</span>
+                <span class="award-meta">2026</span>
             </div>
         </div>
     </section>
