@@ -231,7 +231,7 @@
         }
         .news-list.at-end { -webkit-mask-image: none; mask-image: none; }
         .news-list:focus-visible { outline-offset: 6px; }
-        .news-date { font-family: var(--mono); font-size: 13px; color: var(--text-3); }
+        .news-date { font-family: var(--mono); font-size: 13px; color: var(--text-3); white-space: nowrap; }
         .news-text { font-size: 15px; color: var(--text-2); }
         .news-text strong { color: var(--text); font-weight: 600; }
         .news-cam {
@@ -322,7 +322,7 @@
         }
         .pub-venue .stat { color: var(--viz-amber); }
         .pub-authors { font-size: 13px; color: var(--text-2); margin-bottom: 3px; }
-        .pub-authors .me { color: var(--text); font-weight: 600; }
+        .pub-authors .me { color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
         .pub-desc { font-size: 13.5px; line-height: 1.55; color: var(--text-2); margin-bottom: 6px; }
         .pub-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
         .tag {
@@ -473,7 +473,7 @@
             .nav-links a { font-size: 10px; padding: 7px 5px; letter-spacing: 0.05em; }
             main { padding: 0 20px; }
             section { padding: 44px 0 52px; }
-            .news-item { grid-template-columns: 56px 1fr; gap: 14px; }
+            .news-item { grid-template-columns: 66px 1fr; gap: 14px; }
             .lightbox { padding: 56px 16px 16px; }
             .lb-prev { left: 10px; }
             .lb-next { right: 10px; }
@@ -607,47 +607,55 @@
         <h2 class="sec-label reveal">News</h2>
         <div class="news-list" tabindex="0" role="region" aria-label="News, scroll for older items">
             <div class="news-item reveal">
-                <span class="news-date">2026</span>
+                <span class="news-date">Dec 2026</span>
                 <span class="news-text">"Physics-Grounded Visual Property Testing for Video Games" was accepted at <strong>ICST 2027</strong> (San Sebastián, Spain), one of 29 papers accepted in the first round out of 259 reviewed (11%). <span class="news-emoji" aria-hidden="true">🎉</span></span>
             </div>
             <div class="news-item reveal">
-                <span class="news-date">2026</span>
+                <span class="news-date">Dec 2026</span>
                 <span class="news-text">Joined as a reviewer for <strong>IEEE Transactions on Software Engineering (TSE)</strong>. <span class="news-emoji" aria-hidden="true">🔍</span></span>
             </div>
             <div class="news-item reveal">
-                <span class="news-date">2026</span>
+                <span class="news-date">Dec 2026</span>
                 <span class="news-text">Joined the Program Committee of the <strong>ICSE 2027 Artifact Evaluation Track</strong>. <span class="news-emoji" aria-hidden="true">🔍</span></span>
             </div>
             <div class="news-item reveal">
-                <span class="news-date">2026</span>
+                <span class="news-date">Oct 2026</span>
                 <span class="news-text">"Left Behind, Not Forgotten: Reusing Regression Tests to Find Bugs in WebAssembly Runtimes" accepted at <strong>IEEE TSE</strong>. <span class="news-emoji" aria-hidden="true">🎉</span></span>
             </div>
             <div class="news-item reveal">
-                <span class="news-date">2026</span>
-                <span class="news-text">"Targeted Deep Learning System Boundary Testing" accepted to the <strong>ASE 2026 Journal-First</strong> track. <span class="news-emoji" aria-hidden="true">🎉</span></span>
-            </div>
-            <div class="news-item reveal">
-                <span class="news-date">2026</span>
+                <span class="news-date">Aug 2026</span>
                 <span class="news-text">Completed a research internship at the <strong>Max Planck Institute for Security and Privacy</strong>. <span class="news-emoji" aria-hidden="true">🔐</span></span>
             </div>
             <div class="news-item reveal">
-                <span class="news-date">2026</span>
-                <span class="news-text">Attended <strong>TAROT Summer School 2026</strong> at <strong>Technical University of Munich</strong>. <span class="news-emoji" aria-hidden="true">☀️</span><button class="news-cam" aria-label="View photos from TAROT Summer School 2026"
-                        data-caption="TAROT Summer School 2026 · TU Munich"
-                        data-photos="Images/Gallery/TAROT_1.jpeg, Images/Gallery/TAROT_2.jpeg">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5a2 2 0 0 1 2-2h2l1.6-2h5.8l1.6 2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.4"/></svg>photos
+                <span class="news-date">Jul 2026</span>
+                <span class="news-text">"Targeted Deep Learning System Boundary Testing" accepted to the <strong>ASE 2026 Journal-First</strong> track. <span class="news-emoji" aria-hidden="true">🎉</span></span>
+            </div>
+            <div class="news-item reveal">
+                <span class="news-date">Jul 2026</span>
+                <span class="news-text">Won <strong>2nd place</strong> in the <strong>BMW LLM Testing Competition</strong> at TAROT 2026. <span class="news-emoji" aria-hidden="true">🥈</span><button class="news-cam" aria-label="View photo from the BMW LLM Testing Competition"
+                        data-caption="2nd place, BMW LLM Testing Competition · TAROT 2026"
+                        data-photos="Images/Gallery/TAROT_2.jpeg">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5a2 2 0 0 1 2-2h2l1.6-2h5.8l1.6 2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.4"/></svg>photo
                 </button></span>
             </div>
             <div class="news-item reveal">
-                <span class="news-date">2026</span>
+                <span class="news-date">Jul 2026</span>
+                <span class="news-text">Attended <strong>TAROT Summer School 2026</strong> at <strong>Technical University of Munich</strong>. <span class="news-emoji" aria-hidden="true">☀️</span><button class="news-cam" aria-label="View photo from TAROT Summer School 2026"
+                        data-caption="TAROT Summer School 2026 · TU Munich"
+                        data-photos="Images/Gallery/TAROT_1.jpeg">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5a2 2 0 0 1 2-2h2l1.6-2h5.8l1.6 2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.4"/></svg>photo
+                </button></span>
+            </div>
+            <div class="news-item reveal">
+                <span class="news-date">Nov 2025</span>
                 <span class="news-text">Paper on latent regularization accepted at <strong>DeepTest '26</strong> (ICSE Workshop). <span class="news-emoji" aria-hidden="true">🎉</span></span>
             </div>
             <div class="news-item reveal">
-                <span class="news-date">2025</span>
+                <span class="news-date">Sep 2025</span>
                 <span class="news-text">"Targeted Deep Learning System Boundary Testing" accepted at <strong>ACM TOSEM</strong>. <span class="news-emoji" aria-hidden="true">🎉</span></span>
             </div>
             <div class="news-item reveal">
-                <span class="news-date">2025</span>
+                <span class="news-date">Sep 2025</span>
                 <span class="news-text">Joined <strong>NC State University</strong> as a research assistant. <span class="news-emoji" aria-hidden="true">🐺</span></span>
             </div>
         </div>
